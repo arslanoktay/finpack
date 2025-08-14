@@ -1,0 +1,21 @@
+services:
+  user-service-db:
+    image: postgres:17
+    container_name: user-service-db
+    environment:
+      POSTGRES_DB: db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 123456
+    ports:
+      - "5432:5432"
+    volumes:
+      - user_service_data:/var/lib/postgresql/data
+    networks:
+      - my-network
+
+volumes:
+  user_service_data:
+
+networks:
+  my-network:
+    driver: bridge
